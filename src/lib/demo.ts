@@ -1,0 +1,11 @@
+export const districts = ['Dassasgo','Ouaga 2000','Zone 1','Patte d’Oie','Karpala','Pissy','Tampouy','Gounghin','Somgandé','Kilwin','Bogodogo'];
+export const demoProducts = [
+  { name:'Ensemble Faso chic', category:'Mode femme', price:12500, stock:8, image:'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=85', description:'Un ensemble élégant inspiré des couleurs du Faso. Tissu confortable, coupe moderne.' },
+  { name:'Sac bogolan artisanal', category:'Accessoires', price:9500, stock:5, image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85', description:'Sac fait main avec un tissu bogolan authentique, parfait au quotidien.' },
+  { name:'Robe Koko', category:'Mode femme', price:18000, stock:4, image:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=85', description:'Une robe légère et lumineuse pour toutes vos occasions.' },
+  { name:'Sandales cuir', category:'Chaussures', price:8500, stock:12, image:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=85', description:'Sandales en cuir souple, confectionnées avec soin au Burkina Faso.' },
+  { name:'Chemise Faso homme', category:'Mode homme', price:11000, stock:6, image:'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=85', description:'Chemise contemporaine avec une touche de textile traditionnel.' },
+  { name:'Pochette wax', category:'Accessoires', price:4500, stock:15, image:'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=800&q=85', description:'Petite pochette colorée, idéale pour offrir.' },
+  { name:'Bracelet artisanal', category:'Accessoires', price:3000, stock:0, image:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=85', description:'Bracelet tissé à la main par nos artisans partenaires.' },
+  { name:'T-shirt Ouaga', category:'Mode homme', price:7000, stock:9, image:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85', description:'T-shirt en coton doux, avec un clin d’œil à notre belle capitale.' }
+];

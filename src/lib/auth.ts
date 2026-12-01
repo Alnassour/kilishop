@@ -1,0 +1,4 @@
+import { cookies } from 'next/headers';
+import { createHmac } from 'crypto';
+export function sessionToken(user:{id:string;role:string}) { const payload=Buffer.from(JSON.stringify(user)).toString('base64url'); const sig=createHmac('sha256',process.env.SESSION_SECRET||'kilishop-local-secret').update(payload).digest('base64url'); return `${payload}.${sig}`; }
+export async function currentUser() { const token=(await cookies()).get('kilishop_session')?.value; if(!token)return null; const [payload,sig]=token.split('.'); if(!payload||!sig)return null; const expected=createHmac('sha256',process.env.SESSION_SECRET||'kilishop-local-secret').update(payload).digest('base64url'); if(sig!==expected)return null; try{return JSON.parse(Buffer.from(payload,'base64url').toString()) as {id:string;role:string};}catch{return null;} }

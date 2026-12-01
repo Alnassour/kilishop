@@ -1,0 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f7f8f4;color:#10211b;font-family:'DM Sans',sans-serif}h1,h2,h3,h4{font-family:Manrope,sans-serif;letter-spacing:-.04em}.container{width:min(1160px,calc(100% - 40px));margin-inline:auto}.surface{background:white;border:1px solid #e9eee8;border-radius:20px}.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 18px;font-weight:700;transition:.2s}.button:hover{transform:translateY(-1px)}.button-primary{background:#123f32;color:white}.button-primary:hover{background:#1a8062}.muted{color:#77837d}.shadow-soft{box-shadow:0 16px 44px rgba(17,49,39,.08)}
