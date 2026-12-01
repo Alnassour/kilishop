@@ -13,6 +13,7 @@
     "db:migrate": "prisma db push --schema=prisma/schema.sqlite.prisma",
     "db:migrate:deploy": "prisma migrate deploy",
     "db:seed": "prisma generate --schema=prisma/schema.sqlite.prisma && tsx prisma/seed.ts",
+    "db:seed:production": "prisma generate && tsx prisma/seed.production.ts",
     "db:setup": "npm run db:migrate && npm run db:seed"
   },
   "dependencies": {

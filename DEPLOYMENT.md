@@ -10,6 +10,8 @@
 
 Le schéma PostgreSQL de production est `prisma/schema.prisma`. Le schéma `prisma/schema.sqlite.prisma` et les commandes `db:*` servent uniquement au développement local et au seed de démonstration. Les identifiants de démonstration de `prisma/seed.ts` sont destinés au développement : ne lancez pas ce seed sur une base contenant des données commerciales.
 
+Pour initialiser la production, utilisez `npm run db:seed:production`. Ce seed est idempotent et ne supprime aucune donnée. Lors de la première exécution, définissez `KILISHOP_SUPER_ADMIN_PASSWORD` dans l’environnement local à une valeur unique de 16 caractères minimum, puis retirez-la après l’initialisation. Le seed démo ne remplace pas les comptes, boutiques, produits ou tarifs déjà présents.
+
 En local, `DATABASE_URL` est conservé pour les builds et `LOCAL_DATABASE_URL=file:./dev.db` alimente SQLite. Vercel n’a pas besoin de `LOCAL_DATABASE_URL` : le script de build lui donne une URL SQLite temporaire uniquement pour générer le client local, tandis que l’application sélectionne PostgreSQL à partir de `DATABASE_URL`.
 
 ## Variables d’environnement
