@@ -1,9 +1,11 @@
 generator client {
   provider = "prisma-client-js"
+  output   = "../generated/postgres-client"
 }
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
@@ -50,6 +52,7 @@ model Product {
   storeId String
   store Store @relation(fields:[storeId], references:[id], onDelete:Cascade)
   orderItems OrderItem[]
+  @@index([storeId, active, category])
 }
 model District {
   id String @id @default(cuid())
@@ -74,6 +77,8 @@ model Order {
   storeId String
   store Store @relation(fields:[storeId], references:[id], onDelete:Cascade)
   items OrderItem[]
+  @@index([storeId, createdAt])
+  @@index([storeId, status, createdAt])
 }
 model OrderItem {
   id String @id @default(cuid())

@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/sqlite-client"
+}
+datasource db {
+  provider = "sqlite"
+  url      = env("LOCAL_DATABASE_URL")
+}
+
+model User {
+  id String @id @default(cuid())
+  name String
+  email String? @unique
+  phone String? @unique
+  passwordHash String
+  role String @default("VENDOR")
+  createdAt DateTime @default(now())
+  stores Store[]
+}
+model Store {
+  id String @id @default(cuid())
+  name String
+  slug String @unique
+  description String @default("")
+  logo String?
+  banner String?
+  phone String
+  tiktok String?
+  facebook String?
+  instagram String?
+  status String @default("TRIAL")
+  trialEndsAt DateTime?
+  createdAt DateTime @default(now())
+  ownerId String
+  owner User @relation(fields:[ownerId], references:[id], onDelete:Cascade)
+  products Product[]
+  districts District[]
+  orders Order[]
+}
+model Product {
+  id String @id @default(cuid())
+  name String
+  description String @default("")
+  category String @default("Autres")
+  price Int
+  stock Int @default(0)
+  image String?
+  images String @default("[]")
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+  storeId String
+  store Store @relation(fields:[storeId], references:[id], onDelete:Cascade)
+  orderItems OrderItem[]
+}
+model District {
+  id String @id @default(cuid())
+  name String
+  fee Int @default(1000)
+  storeId String
+  store Store @relation(fields:[storeId], references:[id], onDelete:Cascade)
+  @@unique([storeId,name])
+}
+model Order {
+  id String @id @default(cuid())
+  number String @unique
+  customerName String
+  customerPhone String
+  district String
+  deliveryFee Int @default(0)
+  subtotal Int
+  total Int
+  payment String @default("CASH")
+  status String @default("PENDING")
+  createdAt DateTime @default(now())
+  storeId String
+  store Store @relation(fields:[storeId], references:[id], onDelete:Cascade)
+  items OrderItem[]
+}
+model OrderItem {
+  id String @id @default(cuid())
+  quantity Int
+  unitPrice Int
+  orderId String
+  productId String
+  order Order @relation(fields:[orderId], references:[id], onDelete:Cascade)
+  product Product @relation(fields:[productId], references:[id])
+}

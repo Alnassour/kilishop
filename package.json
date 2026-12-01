@@ -3,13 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && next build",
+    "dev": "prisma generate --schema=prisma/schema.sqlite.prisma && next dev",
+    "build": "node scripts/build.mjs",
+    "vercel-build": "prisma migrate deploy && npm run build",
     "start": "next start",
     "lint": "next lint",
-    "db:migrate": "prisma migrate dev",
-    "db:seed": "tsx prisma/seed.ts",
-    "db:setup": "prisma migrate dev && npm run db:seed"
+    "postinstall": "prisma generate",
+    "db:migrate": "prisma db push --schema=prisma/schema.sqlite.prisma",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:seed": "prisma generate --schema=prisma/schema.sqlite.prisma && tsx prisma/seed.ts",
+    "db:setup": "npm run db:migrate && npm run db:seed"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",

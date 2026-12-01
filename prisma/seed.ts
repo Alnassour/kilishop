@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '../generated/sqlite-client';
 import bcrypt from 'bcryptjs';
 import { demoProducts, districts } from '../src/lib/demo';
 const prisma = new PrismaClient();
