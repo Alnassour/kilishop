@@ -20,12 +20,16 @@ async function main() {
   if (!adminExisting && (!initialAdminPassword || initialAdminPassword.length < 16)) {
     throw new Error('Set KILISHOP_SUPER_ADMIN_PASSWORD to a unique password of at least 16 characters before first production seed.');
   }
+  const initialVendorPassword = process.env.KILISHOP_DEMO_VENDOR_PASSWORD;
+  if (!vendorExisting && (!initialVendorPassword || initialVendorPassword.length < 16)) {
+    throw new Error('Set KILISHOP_DEMO_VENDOR_PASSWORD to a unique password of at least 16 characters before first production seed.');
+  }
 
   const admin = adminExisting ?? await prisma.user.create({
     data: { name: 'Administrateur KiliShop', email: adminEmail, passwordHash: await bcrypt.hash(initialAdminPassword!, 12), role: 'SUPER_ADMIN' },
   });
   const vendor = vendorExisting ?? await prisma.user.create({
-    data: { name: 'Aïcha Ouédraogo', email: vendorEmail, phone: '22670123456', passwordHash: await bcrypt.hash('Demo1234!', 12), role: 'VENDOR' },
+    data: { name: 'Aïcha Ouédraogo', email: vendorEmail, phone: '22670123456', passwordHash: await bcrypt.hash(initialVendorPassword!, 12), role: 'VENDOR' },
   });
 
   const store = await prisma.store.findUnique({ where: { slug: 'faso-style' } });
