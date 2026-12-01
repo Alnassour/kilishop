@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "prisma generate --schema=prisma/schema.sqlite.prisma && next dev",
     "build": "node scripts/build.mjs",
+    "pwa:icons": "node scripts/generate-pwa-icons.mjs",
     "vercel-build": "prisma migrate deploy && npm run build",
     "start": "next start",
     "lint": "next lint",
